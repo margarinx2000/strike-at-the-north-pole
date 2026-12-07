@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Strike at the North Pole — Save Christmas at the bargaining table</title>
+<meta name="description" content="It is December 23 and Santa's elves have walked out. You are Santa's negotiator. Bargain with the elf union across five rounds, read their reactions, and strike a deal before midnight, or Christmas is cancelled." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="wrap">
+  <header class="hero">
+    <h1 class="logo">Strike at the <span class="gold">North Pole</span></h1>
+    <p class="tagline">It is December 23. The elves have walked out, the sleigh is parked, and Santa is quietly panicking. You are his negotiator.</p>
+  </header>
+
+  <!-- Intro -->
+  <section class="card" id="intro-card">
+    <div class="center"><span class="big-emoji">🧝✊🎄</span></div>
+    <h2 class="center">The workshop is silent. Too silent.</h2>
+    <p class="hint">Across the table sits <strong>Jingle</strong>, Union Rep of Elf Local 1225, with a folder of demands and four hundred elves behind him. The union wants five things, but not equally: one demand is their whole heart, and one is a decoy they barely care about. Their true priorities are secret, held on our server, and Jingle will never just tell you. His <em>reactions</em> will.</p>
+    <ol class="steps">
+      <li><strong>You have 5 rounds and 100 Christmas Spirit.</strong> Each round, make one offer on one topic: Token (5), Fair (15) or Generous (30).</li>
+      <li><strong>Read the room.</strong> A big reaction means you touched something they truly want. A shrug means you fed the decoy. Ignore their #1 priority too long and the mood meter freezes.</li>
+      <li><strong>Strike the deal before midnight.</strong> Satisfy enough of what they really want and Jingle signs. Run out of rounds, or let the mood hit zero, and the strike holds: Christmas is cancelled.</li>
+    </ol>
+    <div class="error" id="intro-error"></div>
+    <label class="name-label" for="negotiator-name">Your negotiator name <span>(it goes on the contract, if you earn one)</span></label>
+    <input type="text" id="negotiator-name" maxlength="40" placeholder="e.g. Margarin" autocomplete="off" />
+    <button type="button" class="btn-primary" id="start-btn">Take your seat at the table →</button>
+  </section>
+
+  <!-- Game -->
+  <section class="card hidden" id="game-card">
+    <div class="table-scene">
+      <div class="jingle-wrap">
+        <svg class="jingle-svg face-warm" id="jingle" viewBox="0 0 200 210" role="img" aria-label="Jingle, the elf union rep">
+          <!-- ears -->
+          <ellipse cx="40" cy="122" rx="13" ry="22" fill="#f6c89f" transform="rotate(-18 40 122)" />
+          <ellipse cx="160" cy="122" rx="13" ry="22" fill="#f6c89f" transform="rotate(18 160 122)" />
+          <!-- shoulders / jacket -->
+          <rect x="56" y="166" width="88" height="38" rx="16" fill="#14532d" />
+          <!-- face -->
+          <circle cx="100" cy="118" r="56" fill="#f6c89f" />
+          <!-- cheeks -->
+          <ellipse class="cheek" cx="66" cy="138" rx="9" ry="5.5" fill="#f1948a" opacity="0.5" />
+          <ellipse class="cheek" cx="134" cy="138" rx="9" ry="5.5" fill="#f1948a" opacity="0.5" />
+          <!-- nose -->
+          <ellipse cx="100" cy="132" rx="6" ry="4.5" fill="#e89b6a" />
+          <!-- eyes -->
+          <circle cx="80" cy="118" r="5.5" fill="#2b2118" />
+          <circle cx="120" cy="118" r="5.5" fill="#2b2118" />
+          <circle cx="82" cy="116" r="1.8" fill="#fff" />
+          <circle cx="122" cy="116" r="1.8" fill="#fff" />
+          <!-- brows -->
+          <g class="brows brows-happy" stroke="#7a4a21" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M68,101 Q80,93 92,101" />
+            <path d="M108,101 Q120,93 132,101" />
+          </g>
+          <g class="brows brows-calm" stroke="#7a4a21" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M69,100 L91,100" />
+            <path d="M109,100 L131,100" />
+          </g>
+          <g class="brows brows-annoyed" stroke="#7a4a21" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M69,97 L91,104" />
+            <path d="M131,97 L109,104" />
+          </g>
+          <g class="brows brows-angry" stroke="#7a4a21" stroke-width="4.5" stroke-linecap="round" fill="none">
+            <path d="M69,94 L91,107" />
+            <path d="M131,94 L109,107" />
+          </g>
+          <!-- mouths -->
+          <path class="mouth mouth-deal" d="M76,143 Q100,176 124,143 Q100,157 76,143 Z" fill="#7a2d20" />
+          <path class="mouth mouth-beaming" d="M80,146 Q100,165 120,146" stroke="#7a2d20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path class="mouth mouth-warm" d="M84,148 Q100,158 116,148" stroke="#7a2d20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path class="mouth mouth-grumbling" d="M86,152 L114,150" stroke="#7a2d20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path class="mouth mouth-frosty" d="M82,158 Q100,144 118,158" stroke="#7a2d20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <path class="mouth mouth-gone" d="M84,152 L92,147 L100,152 L108,147 L116,152" stroke="#7a2d20" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <!-- hat -->
+          <path d="M50,80 Q62,20 104,6 Q118,38 150,80 Z" fill="#c22730" />
+          <rect x="42" y="72" width="116" height="17" rx="8.5" fill="#fff8ea" />
+          <circle cx="105" cy="8" r="10" fill="#fff8ea" />
+          <!-- bowtie -->
+          <polygon points="100,186 76,176 76,196" fill="#c22730" />
+          <polygon points="100,186 124,176 124,196" fill="#c22730" />
+          <circle cx="100" cy="186" r="5.5" fill="#e3a008" />
+        </svg>
+        <div class="nameplate">Jingle <small>· Union Rep, Local 1225</small></div>
+      </div>
+      <div class="tabletop">The Bargaining Table · December 23</div>
+    </div>
+
+    <div class="dialogue">
+      <span class="speaker">Jingle says</span>
+      <span id="reaction">…</span>
+    </div>
+
+    <div class="meters">
+      <div class="meter">
+        <div class="meter-head"><span>🎄 Christmas Spirit</span><span class="value" id="budget-value">100</span></div>
+        <div class="bar"><div class="fill-spirit" id="budget-bar" style="width:100%"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><span>🌡️ Union Mood · <span id="mood-label">Listening</span></span><span class="value" id="mood-value">60</span></div>
+        <div class="bar"><div class="fill-mood" id="mood-bar" style="width:60%"></div></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><span>🕰️ Rounds</span><span class="value" id="round-value">0 / 5 played</span></div>
+        <div class="round-pips" id="round-pips"></div>
+      </div>
+      <div class="meter">
+        <div class="meter-head"><span>📋 On the table</span><span class="value" id="spent-value">0 offered</span></div>
+        <p class="hint" style="margin:0">Every point you offer stays offered. There are no take-backs at this table.</p>
+      </div>
+    </div>
+
+    <div class="error" id="game-error"></div>
+    <div class="topics" id="topics"></div>
+  </section>
+
+  <!-- Ending -->
+  <section class="card hidden" id="ending-card">
+    <div class="ending-badge" id="ending-badge">🎉</div>
+    <h2 class="ending-title" id="ending-title">Deal!</h2>
+    <div class="dialogue">
+      <span class="speaker">Jingle says</span>
+      <span id="ending-reaction"></span>
+    </div>
+    <p class="score-line" id="score-line"></p>
+    <p class="title-line" id="title-line"></p>
+    <a class="btn-accord hidden" id="accord-link" href="#" target="_blank" rel="noopener">📜 View the North Pole Labor Accord →</a>
+    <div class="contract hidden" id="contract">
+      “Local 1225 returns to the workshop tonight. The sleigh flies on schedule. Signed in cocoa and good faith.”
+      <span class="sig">✍️ Jingle, Union Rep · and Santa's Negotiator (you)</span>
+    </div>
+    <h2 style="margin-top:22px">What the union actually wanted</h2>
+    <p class="hint">The folder is open now. This is what was hidden on the server the whole game:</p>
+    <ul class="reveal-list" id="reveal-list"></ul>
+    <button type="button" class="btn-gold" id="again-btn">Negotiate again →</button>
+  </section>
+
+  <footer class="foot">
+    Strike at the North Pole — a hidden-demands negotiation game.<br />
+    The union's secret priorities live in Netlify Functions with Netlify Blobs storage. Jingle's reactions are the only leaks, and they are deliberate.
+  </footer>
+</div>
+<script type="module" src="/game.js"></script>
+</body>
+</html>
