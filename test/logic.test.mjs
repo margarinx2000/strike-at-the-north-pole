@@ -12,6 +12,7 @@ import {
   makeOffer,
   satisfactionOf,
   accordHTML,
+  gazetteHTML,
   negotiatorTitle,
   REACTIONS,
   TOPICS,
@@ -283,6 +284,67 @@ await check("no Accord exists before a deal, and nicknames are escaped in it", a
   const html = accordHTML(await loadGame(store, record.id));
   assert.ok(!html.includes("<script>alert(1)</script>"), "nickname cannot inject markup");
   assert.ok(html.includes("&lt;script&gt;"), "nickname is escaped");
+});
+
+await check("the Gazette reports a deal: headline, negotiator, title and the real story", async () => {
+  const store = memoryStore();
+  const record = await startGame(store, { demands: FORCED, name: "Margarin" });
+  await makeOffer(store, record.id, "cookies", "generous");
+  await makeOffer(store, record.id, "cocoa", "generous");
+  const state = await makeOffer(store, record.id, "heating", "fair");
+  assert.equal(state.status, "deal");
+  assert.equal(state.gazettePath, `/api/gazette?id=${record.id}`, "finished games link their Gazette");
+  const html = gazetteHTML(await loadGame(store, record.id));
+  assert.ok(html.includes("The North Pole Gazette"), "the masthead");
+  assert.ok(html.includes("CHRISTMAS SAVED: ELVES BACK AT THE BENCHES"), "the deal headline");
+  assert.ok(html.includes("December 24, 2026"), "dated the morning after");
+  assert.ok(html.includes("Margarin"), "names the negotiator");
+  assert.ok(html.includes("The Cookie Whisperer"), "carries the negotiator title");
+  assert.ok(html.includes("Cookie Rations"), "names the union's real #1 priority");
+  assert.ok(html.includes("Christmas Day Off"), "names the decoy");
+  assert.ok(html.includes("met in full"), "reports that the priority was met");
+  assert.ok(html.includes("official score of <strong>45</strong>"), "prints the final score");
+  assert.ok(!html.includes('"weights"') && !html.includes("satisfaction"), "no hidden machinery in the paper");
+});
+
+await check("the Gazette reports a walkout with its own headline and the real priority", async () => {
+  const store = memoryStore();
+  const record = await startGame(store, { demands: FORCED, name: "Margarin" });
+  await makeOffer(store, record.id, "dayoff", "token");
+  await makeOffer(store, record.id, "dayoff", "token");
+  const state = await makeOffer(store, record.id, "dayoff", "token");
+  assert.equal(state.status, "walkout");
+  const html = gazetteHTML(await loadGame(store, record.id));
+  assert.ok(html.includes("TALKS COLLAPSE: SLEIGH GROUNDED"), "the walkout headline");
+  assert.ok(html.includes("Margarin"), "names the negotiator");
+  assert.ok(html.includes("Cookie Rations"), "names the union's real #1 priority");
+  assert.ok(html.includes("never met in full"), "reports that the priority was missed");
+  assert.ok(html.includes("The Grinch&#39;s Favorite"), "carries the walkout title (apostrophe escaped)");
+});
+
+await check("the Gazette reports a midnight ending with its own headline and the real priority", async () => {
+  const store = memoryStore();
+  const record = await startGame(store, { demands: FORCED, name: "Margarin" });
+  let state;
+  for (const topic of ["cookies", "cocoa", "heating", "quota", "dayoff"]) {
+    state = await makeOffer(store, record.id, topic, "fair");
+  }
+  assert.equal(state.status, "midnight");
+  const html = gazetteHTML(await loadGame(store, record.id));
+  assert.ok(html.includes("MIDNIGHT STRIKES, NO DEAL"), "the midnight headline");
+  assert.ok(html.includes("Margarin"), "names the negotiator");
+  assert.ok(html.includes("Cookie Rations"), "names the union's real #1 priority");
+});
+
+await check("no Gazette exists while the negotiation is still running", async () => {
+  const store = memoryStore();
+  const record = await startGame(store, { demands: FORCED });
+  assert.equal(publicState(record).gazettePath, undefined, "no Gazette link while negotiating");
+  assert.throws(() => gazetteHTML(record), (err) => err.status === 400);
+  await makeOffer(store, record.id, "cookies", "fair");
+  const mid = await loadGame(store, record.id);
+  assert.equal(mid.status, "negotiating");
+  assert.throws(() => gazetteHTML(mid), (err) => err.status === 400, "still refused mid-game");
 });
 
 console.log(`\nAll ${passed} checks passed.`);

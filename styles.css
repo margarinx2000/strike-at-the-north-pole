@@ -136,6 +136,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important
 /* The negotiation table scene */
 
 .table-scene {
+  position: relative;
   background:
     radial-gradient(ellipse at 50% 0%, rgba(246, 196, 83, 0.25), transparent 55%),
     linear-gradient(180deg, #274b34, #173a26);
@@ -157,8 +158,98 @@ button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important
   font-size: 0.78rem;
 }
 
-.jingle-wrap { display: flex; flex-direction: column; align-items: center; }
+.jingle-wrap { display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; }
 .jingle-wrap svg { width: 168px; height: auto; display: block; }
+
+/* Sound toggle, tucked into the corner of the table scene. */
+.mute-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(255, 248, 234, 0.92);
+  border: 2px solid var(--gold);
+  font-size: 1.05rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.mute-btn:active { transform: scale(0.94); }
+
+/* The elf crowd behind the table: two small groups flanking Jingle,
+   standing at his shoulder height. Pure SVG shapes; their state classes
+   (set from the mood meter) drive posture and motion. */
+.elf-crowd {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 92px;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  transition: opacity 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+}
+.crowd-side { display: flex; align-items: flex-end; gap: 1px; }
+.elf { display: block; transform-origin: 50% 100%; }
+.elf.s1 { width: 27px; }
+.elf.s2 { width: 33px; }
+.elf.s3 { width: 24px; }
+.elf-hat { fill: var(--red); }
+.hat-gold .elf-hat { fill: var(--gold); }
+.hat-green .elf-hat { fill: var(--green-600); }
+.elf-brim { fill: var(--cream); }
+.elf-ear, .elf-face { fill: #eebd93; }
+.elf-body { fill: var(--green-800); }
+.elf-arms-down path, .elf-arms-up path, .elf-arms-cross path { stroke: var(--green-800); stroke-width: 3; }
+.elf .elf-arms-up, .elf .elf-arms-cross { display: none; }
+
+/* Calm and delighted crowds bob gently, each elf slightly out of step. */
+@keyframes elf-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes elf-bob-big {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.elf-crowd.crowd-warm .elf { animation: elf-bob 2.6s ease-in-out infinite; }
+.elf-crowd.crowd-beaming .elf { animation: elf-bob-big 1.5s ease-in-out infinite; }
+.elf-crowd.crowd-beaming .elf-arms-down { display: none; }
+.elf-crowd.crowd-beaming .elf-arms-up { display: block; }
+.crowd-side .elf:nth-child(2) { animation-delay: 0.35s; }
+.crowd-side .elf:nth-child(3) { animation-delay: 0.7s; }
+
+/* A grumbling crowd shifts its weight, restless. */
+@keyframes elf-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+.elf-crowd.crowd-grumbling .elf { animation: elf-sway 0.95s ease-in-out infinite; }
+
+/* A frosty crowd stands still, arms crossed, heads tipped down. */
+.elf-crowd.crowd-frosty .elf { transform: rotate(3deg) translateY(2px); opacity: 0.88; }
+.elf-crowd.crowd-frosty .elf-arms-down { display: none; }
+.elf-crowd.crowd-frosty .elf-arms-cross { display: block; }
+
+/* When the union is gone, the crowd is a ghost of itself. */
+.elf-crowd.crowd-gone { opacity: 0.16; filter: saturate(0.35); transform: translateY(5px); }
+
+@media (max-width: 480px) {
+  .elf.s1 { width: 20px; }
+  .elf.s2 { width: 25px; }
+  .elf.s3 { width: 18px; }
+  .elf-crowd { top: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elf { animation: none !important; }
+}
 
 .nameplate {
   background: var(--cream);
@@ -372,6 +463,29 @@ button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important
 .btn-accord:hover { filter: brightness(1.04); }
 .btn-accord:active { transform: scale(0.98); }
 
+/* The Gazette button dresses like newsprint: ink on paper, hard shadow. */
+.btn-gazette {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-top: 10px;
+  background: #f8f3e1;
+  color: #1d1a16;
+  border: 2px solid #1d1a16;
+  box-shadow: 3px 3px 0 #1d1a16;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.btn-gazette:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #1d1a16; }
+.btn-gazette:active { transform: scale(0.98); }
+
+/* Jingle's face on the ending card, cloned in by game.js. */
+.ending-jingle { display: flex; justify-content: center; }
+.ending-jingle svg { width: 118px; height: auto; display: block; }
+
 .reveal-list { list-style: none; padding: 0; margin: 14px 0 0; }
 .reveal-list li {
   border: 1px solid var(--line);
@@ -389,6 +503,24 @@ button:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important
 .reveal-list .r-nums { text-align: right; font-weight: 800; white-space: nowrap; }
 .reveal-list .met { color: var(--green-600); }
 .reveal-list .missed { color: var(--red); }
+
+/* Narrow screens: stack each reveal row so the topic/importance block gets
+   the full row width and the points + met/missed badge sit on their own
+   line inside the row instead of squeezing the left column and
+   overflowing the card edge. */
+@media (max-width: 560px) {
+  .reveal-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .reveal-list li > div { min-width: 0; max-width: 100%; }
+  .reveal-list .r-nums {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+}
 
 .contract {
   background: var(--cream);

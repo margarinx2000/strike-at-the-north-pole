@@ -2,7 +2,7 @@
 // The client is deliberately dumb: it renders public state and sends
 // offers. The union's hidden demands never reach this file.
 
-import { api, showError, hideError, startSnow } from "./common.js";
+import { api, showError, hideError, startSnow, createSoundKit } from "./common.js";
 
 startSnow();
 
@@ -13,6 +13,18 @@ const introError = document.getElementById("intro-error");
 const gameError = document.getElementById("game-error");
 const startBtn = document.getElementById("start-btn");
 const againBtn = document.getElementById("again-btn");
+const muteBtn = document.getElementById("mute-btn");
+
+const sound = createSoundKit();
+function paintMuteBtn() {
+  muteBtn.textContent = sound.muted ? "🔇" : "🔊";
+}
+paintMuteBtn();
+muteBtn.addEventListener("click", () => {
+  sound.unlock();
+  sound.toggleMuted();
+  paintMuteBtn();
+});
 
 let state = null;
 let busy = false;
@@ -26,6 +38,15 @@ function faceClass(s) {
   return "face-frosty";
 }
 
+// The crowd behind the table follows the same mood bands as Jingle's face.
+function crowdClass(s) {
+  if (s.status === "walkout" || s.status === "midnight") return "crowd-gone";
+  if (s.mood >= 76) return "crowd-beaming";
+  if (s.mood >= 51) return "crowd-warm";
+  if (s.mood >= 26) return "crowd-grumbling";
+  return "crowd-frosty";
+}
+
 function render(s) {
   state = s;
   document.getElementById("reaction").textContent = s.reaction;
@@ -33,6 +54,8 @@ function render(s) {
     "class",
     `jingle-svg ${faceClass(s)}`
   );
+  const crowd = document.getElementById("elf-crowd");
+  if (crowd) crowd.setAttribute("class", `elf-crowd ${crowdClass(s)}`);
 
   document.getElementById("budget-value").textContent = `${s.budgetLeft} / ${s.budgetTotal}`;
   document.getElementById("budget-bar").style.width = `${(s.budgetLeft / s.budgetTotal) * 100}%`;
@@ -95,7 +118,28 @@ function renderEnding(s) {
   const scoreLine = document.getElementById("score-line");
   const titleLine = document.getElementById("title-line");
   const accordLink = document.getElementById("accord-link");
+  const gazetteLink = document.getElementById("gazette-link");
   const contract = document.getElementById("contract");
+
+  // Jingle himself appears on the ending card, wearing the expression the
+  // ending earned: the big deal grin, or the walkout face.
+  const faceSlot = document.getElementById("ending-jingle");
+  faceSlot.innerHTML = "";
+  const jingleSvg = document.getElementById("jingle");
+  if (jingleSvg) {
+    const clone = jingleSvg.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.setAttribute("class", `jingle-svg ${s.status === "deal" ? "face-deal" : "face-gone"}`);
+    faceSlot.appendChild(clone);
+  }
+
+  // The Gazette covers every ending, deal or disaster alike.
+  if (s.gazettePath) {
+    gazetteLink.href = s.gazettePath;
+    gazetteLink.classList.remove("hidden");
+  } else {
+    gazetteLink.classList.add("hidden");
+  }
   titleLine.innerHTML = s.title
     ? `🏅 Your negotiator title: <span class="the-title">${s.title}</span>`
     : "";
@@ -148,6 +192,9 @@ function renderEnding(s) {
 async function makeOffer(topicId, levelId) {
   if (busy || !state) return;
   busy = true;
+  sound.unlock();
+  sound.tick(); // the paper-rustle of an offer landing on the table
+  const prevMood = state.mood;
   hideError(gameError);
   render(state); // disables buttons while the offer travels
   try {
@@ -156,6 +203,9 @@ async function makeOffer(topicId, levelId) {
       body: JSON.stringify({ id: state.id, topic: topicId, level: levelId }),
     });
     busy = false;
+    if (next.status === "deal") sound.chime();
+    else if (next.status === "walkout") sound.thud();
+    else if (prevMood - next.mood >= 10) sound.thud(); // a mood crash lands heavily too
     render(next);
   } catch (err) {
     busy = false;
@@ -165,6 +215,7 @@ async function makeOffer(topicId, levelId) {
 }
 
 async function startGame() {
+  sound.unlock(); // first gesture: the audio context may start now
   hideError(introError);
   startBtn.disabled = true;
   try {

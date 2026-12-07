@@ -36,6 +36,21 @@
   <!-- Game -->
   <section class="card hidden" id="game-card">
     <div class="table-scene">
+      <button type="button" class="mute-btn" id="mute-btn" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+      <!-- The workforce, watching from behind the table. Pure SVG/CSS;
+           their mood follows the mood meter via crowd-* classes. -->
+      <div class="elf-crowd crowd-warm" id="elf-crowd" aria-hidden="true">
+        <div class="crowd-side">
+          <svg class="elf s1 hat-red" viewBox="0 0 40 46"><path class="elf-hat" d="M9,17 Q13,3 23,2 Q27,10 31,17 Z" /><rect class="elf-brim" x="7" y="15" width="26" height="5" rx="2.5" /><ellipse class="elf-ear" cx="8" cy="27" rx="3" ry="6" /><ellipse class="elf-ear" cx="32" cy="27" rx="3" ry="6" /><circle class="elf-face" cx="20" cy="28" r="11" /><path class="elf-body" d="M9,46 Q10,37 20,37 Q30,37 31,46 Z" /><g class="elf-arms-down" fill="none" stroke-linecap="round"><path d="M11,40 L5,45" /><path d="M29,40 L35,45" /></g><g class="elf-arms-up" fill="none" stroke-linecap="round"><path d="M11,39 L4,31" /><path d="M29,39 L36,31" /></g><g class="elf-arms-cross" fill="none" stroke-linecap="round"><path d="M12,39 L28,44" /><path d="M28,39 L12,44" /></g></svg>
+          <svg class="elf s2 hat-gold" viewBox="0 0 40 46"><path class="elf-hat" d="M9,17 Q13,3 23,2 Q27,10 31,17 Z" /><rect class="elf-brim" x="7" y="15" width="26" height="5" rx="2.5" /><ellipse class="elf-ear" cx="8" cy="27" rx="3" ry="6" /><ellipse class="elf-ear" cx="32" cy="27" rx="3" ry="6" /><circle class="elf-face" cx="20" cy="28" r="11" /><path class="elf-body" d="M9,46 Q10,37 20,37 Q30,37 31,46 Z" /><g class="elf-arms-down" fill="none" stroke-linecap="round"><path d="M11,40 L5,45" /><path d="M29,40 L35,45" /></g><g class="elf-arms-up" fill="none" stroke-linecap="round"><path d="M11,39 L4,31" /><path d="M29,39 L36,31" /></g><g class="elf-arms-cross" fill="none" stroke-linecap="round"><path d="M12,39 L28,44" /><path d="M28,39 L12,44" /></g></svg>
+          <svg class="elf s3 hat-green" viewBox="0 0 40 46"><path class="elf-hat" d="M9,17 Q13,3 23,2 Q27,10 31,17 Z" /><rect class="elf-brim" x="7" y="15" width="26" height="5" rx="2.5" /><ellipse class="elf-ear" cx="8" cy="27" rx="3" ry="6" /><ellipse class="elf-ear" cx="32" cy="27" rx="3" ry="6" /><circle class="elf-face" cx="20" cy="28" r="11" /><path class="elf-body" d="M9,46 Q10,37 20,37 Q30,37 31,46 Z" /><g class="elf-arms-down" fill="none" stroke-linecap="round"><path d="M11,40 L5,45" /><path d="M29,40 L35,45" /></g><g class="elf-arms-up" fill="none" stroke-linecap="round"><path d="M11,39 L4,31" /><path d="M29,39 L36,31" /></g><g class="elf-arms-cross" fill="none" stroke-linecap="round"><path d="M12,39 L28,44" /><path d="M28,39 L12,44" /></g></svg>
+        </div>
+        <div class="crowd-side">
+          <svg class="elf s3 hat-gold" viewBox="0 0 40 46"><path class="elf-hat" d="M9,17 Q13,3 23,2 Q27,10 31,17 Z" /><rect class="elf-brim" x="7" y="15" width="26" height="5" rx="2.5" /><ellipse class="elf-ear" cx="8" cy="27" rx="3" ry="6" /><ellipse class="elf-ear" cx="32" cy="27" rx="3" ry="6" /><circle class="elf-face" cx="20" cy="28" r="11" /><path class="elf-body" d="M9,46 Q10,37 20,37 Q30,37 31,46 Z" /><g class="elf-arms-down" fill="none" stroke-linecap="round"><path d="M11,40 L5,45" /><path d="M29,40 L35,45" /></g><g class="elf-arms-up" fill="none" stroke-linecap="round"><path d="M11,39 L4,31" /><path d="M29,39 L36,31" /></g><g class="elf-arms-cross" fill="none" stroke-linecap="round"><path d="M12,39 L28,44" /><path d="M28,39 L12,44" /></g></svg>
+          <svg class="elf s2 hat-green" viewBox="0 0 40 46"><path class="elf-hat" d="M9,17 Q13,3 23,2 Q27,10 31,17 Z" /><rect class="elf-brim" x="7" y="15" width="26" height="5" rx="2.5" /><ellipse class="elf-ear" cx="8" cy="27" rx="3" ry="6" /><ellipse class="elf-ear" cx="32" cy="27" rx="3" ry="6" /><circle class="elf-face" cx="20" cy="28" r="11" /><path class="elf-body" d="M9,46 Q10,37 20,37 Q30,37 31,46 Z" /><g class="elf-arms-down" fill="none" stroke-linecap="round"><path d="M11,40 L5,45" /><path d="M29,40 L35,45" /></g><g class="elf-arms-up" fill="none" stroke-linecap="round"><path d="M11,39 L4,31" /><path d="M29,39 L36,31" /></g><g class="elf-arms-cross" fill="none" stroke-linecap="round"><path d="M12,39 L28,44" /><path d="M28,39 L12,44" /></g></svg>
+          <svg class="elf s1 hat-red" viewBox="0 0 40 46"><path class="elf-hat" d="M9,17 Q13,3 23,2 Q27,10 31,17 Z" /><rect class="elf-brim" x="7" y="15" width="26" height="5" rx="2.5" /><ellipse class="elf-ear" cx="8" cy="27" rx="3" ry="6" /><ellipse class="elf-ear" cx="32" cy="27" rx="3" ry="6" /><circle class="elf-face" cx="20" cy="28" r="11" /><path class="elf-body" d="M9,46 Q10,37 20,37 Q30,37 31,46 Z" /><g class="elf-arms-down" fill="none" stroke-linecap="round"><path d="M11,40 L5,45" /><path d="M29,40 L35,45" /></g><g class="elf-arms-up" fill="none" stroke-linecap="round"><path d="M11,39 L4,31" /><path d="M29,39 L36,31" /></g><g class="elf-arms-cross" fill="none" stroke-linecap="round"><path d="M12,39 L28,44" /><path d="M28,39 L12,44" /></g></svg>
+        </div>
+      </div>
       <div class="jingle-wrap">
         <svg class="jingle-svg face-warm" id="jingle" viewBox="0 0 200 210" role="img" aria-label="Jingle, the elf union rep">
           <!-- ears -->
@@ -123,6 +138,7 @@
 
   <!-- Ending -->
   <section class="card hidden" id="ending-card">
+    <div class="ending-jingle" id="ending-jingle" aria-hidden="true"></div>
     <div class="ending-badge" id="ending-badge">🎉</div>
     <h2 class="ending-title" id="ending-title">Deal!</h2>
     <div class="dialogue">
@@ -132,6 +148,7 @@
     <p class="score-line" id="score-line"></p>
     <p class="title-line" id="title-line"></p>
     <a class="btn-accord hidden" id="accord-link" href="#" target="_blank" rel="noopener">📜 View the North Pole Labor Accord →</a>
+    <a class="btn-gazette hidden" id="gazette-link" href="#" target="_blank" rel="noopener">📰 Read the North Pole Gazette →</a>
     <div class="contract hidden" id="contract">
       “Local 1225 returns to the workshop tonight. The sleigh flies on schedule. Signed in cocoa and good faith.”
       <span class="sig">✍️ Jingle, Union Rep · and Santa's Negotiator (you)</span>

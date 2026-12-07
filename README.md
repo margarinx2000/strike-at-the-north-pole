@@ -13,7 +13,7 @@ reaction: a big reaction means you touched something real, a shrug means you
 fed the decoy, and if the mood meter hits zero the union walks out. Reach the
 deal before midnight and the server issues the official **North Pole Labor
 Accord**, a typeset contract built from the actual terms you negotiated,
-stamped with your score and signed under the Great Seal. Every ending also
+stamped with your score and signed under the Great Seal. Every ending, deal or disaster, is also reported in the **North Pole Gazette**, a full newspaper front page the server writes from your game. Every ending also
 awards you a negotiator title based on how you played, from *The Cookie
 Whisperer* to *The Grinch's Favorite*.
 
@@ -30,6 +30,9 @@ rep's tone to deduce what the union truly wants, is impossible to play or
 cheat from the client. When a deal is signed, a Function generates the North
 Pole Labor Accord, an official contract page built from the stored final
 terms of that specific game, served at its own shareable, printable URL.
+And whatever the ending, a Function also writes the North Pole Gazette, a
+newspaper front page reporting that specific negotiation, its real hidden
+priorities included, now that the bargaining is done.
 
 ## Layout
 
